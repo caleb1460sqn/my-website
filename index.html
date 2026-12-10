@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Website</title>
+
+<style>
+html {
+  background-color:#050508;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+
+/* Navigation bar */
+<style>
+  ul {
+list-style-type: none;
+margin: 0;
+padding: 0;
+background-color: #333;
+display: flex;
+position: relative;
+z-index: 2;
+}
+
+ul li a {
+display: block;
+color: white;
+padding: 14px 16px;
+text-decoration: none;
+}
+
+ul li a:hover {
+background-color: #111;
+}
+</style>
+<style> 
+  .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222;
+  padding: 10px 20px;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar li {
+  display: inline-block;
+  margin-right: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.btn-green {
+  background-color: #28a745;
+}
+
+.btn-red {
+  background-color: #dc3545;
+}
+
+.btn:hover {
+  opacity: 0.85;
+}
+</style>
+
+/* Permanent tunnel background */
+<style>
+#global-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation bar -->
+
+
+<body>
+<nav class="navbar">
+  <ul>
+    <li><a href="minigames.html">websites we are partnered with</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contacts">Contact</a></li>
+  </ul>
+
+
+  <div class="nav-buttons">
+    <a href="login-sign-up-page.html" class="btn btn-green">login/sign up</a>
+    <a href="log out.html" class="btn btn-red">log out</a>
+  </div>
+</nav>
+<div class="container">
+
+
+
+<!-- Permanent tunnel -->
+<canvas id="global-bg-canvas"></canvas>
+
+<script>
+/* Permanent tunnel background */
+(function () {
+  const canvas = document.getElementById('global-bg-canvas');
+  const ctx = canvas.getContext('2d');
+
+  let width, height, centerX, centerY, maxRadius;
+  let isPaused = false;
+  let running = false;
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    centerX = width / 2;
+    centerY = height / 2;
+    maxRadius = Math.hypot(centerX, centerY);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+
+  document.addEventListener('visibilitychange', () => {
+    isPaused = document.hidden;
+    if (!isPaused) startTunnel();
+  });
+
+  const prefersReducedMotion =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const baseHue = Math.floor(Math.random() * 360);
+  const sides = Math.floor(Math.random() * 5) + 5;
+  const layerCount = 40;
+  const twistStrength = (Math.random() * 0.08) + 0.04;
+  const speed = prefersReducedMotion ? 0.002 : 0.012;
+
+  let time = 0;
+
+  function drawPolygon(x, y, radius, sides, rotation) {
+    ctx.beginPath();
+    for (let i = 0; i < sides; i++) {
+      const angle = rotation + (i * Math.PI * 2) / sides;
+      const px = x + Math.cos(angle) * radius;
+      const py = y + Math.sin(angle) * radius;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+
+  function animate() {
+    if (isPaused) {
+      running = false;
+      return;
+    }
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = 'rgba(5, 5, 10, 0.2)';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (let i = 0; i < layerCount; i++) {
+      const rawProgress = (i / layerCount + time * 0.25) % 1;
+      const depth = Math.pow(rawProgress, 2.4);
+      const radius = depth * maxRadius;
+
+      if (radius < 2) continue;
+
+      const wave = Math.sin(time * 2 - rawProgress * 8);
+
+      const rotation =
+        time * 0.6 +
+        rawProgress * Math.PI * 2 +
+        wave * twistStrength;
+
+      const alpha = Math.sin(rawProgress * Math.PI) * 0.5;
+
+      const hue =
+        (baseHue + rawProgress * 140 + time * 25) % 360;
+
+      ctx.strokeStyle =
+        `hsla(${hue}, 85%, 58%, ${alpha})`;
+
+      ctx.lineWidth = 1 + depth * 3;
+
+      drawPolygon(centerX, centerY, radius, sides, rotation);
+
+      ctx.strokeStyle =
+        `hsla(${(hue + 60) % 360}, 80%, 55%, ${alpha * 0.45})`;
+
+      drawPolygon(centerX, centerY, radius * 0.85, sides, -rotation * 0.7);
+    }
+
+    time += speed;
+    requestAnimationFrame(animate);
+  }
+
+  function startTunnel() {
+    if (running || isPaused) return;
+    running = true;
+    animate();
+  }
+
+  startTunnel();
+})();
+</script>
+
+</body>
+</html>
