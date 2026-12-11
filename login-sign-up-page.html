@@ -1,5 +1,13 @@
 <html>
 <head>
+  
+  <style>
+    /* text in center */
+    #welcome-text {
+    text-align: center;
+}
+  </style>
+
   <style>
 body{
 background-color:#C9A58D;
@@ -176,6 +184,7 @@ background-color:#C9A58D;
 
 </div>
 
+
 <script>
 /* Toggle Forms */
 function showSignup() {
@@ -188,14 +197,38 @@ function showLogin() {
   document.getElementById("loginForm").classList.add("active");
 }
 
-/* Fake Submit (does nothing) */
+/* Typewriter effect */
+const message = "Welcome to our website! This is a place to explore, discover and enjoy a collection of games, projects and websites created by different people. We will also be soon adding some more features. So whether you're here to try something new, explore our latest additions or simply have a look around, there's plenty to discover. We're always looking to expand and improve the site, so keep checking back for new content and updates. Thanks for visiting!";
+
 document.querySelectorAll("form").forEach(form => {
   form.addEventListener("submit", function(e) {
     e.preventDefault();
-    alert("Form submitted");
+
+    const textElement = document.getElementById("welcome-text");
+    textElement.textContent = "";
+
+    let i = 0;
+
+    function type() {
+      if (i < message.length) {
+        textElement.textContent += message.charAt(i);
+        i++;
+        setTimeout(type, 35);
+      }
+    }
+
+    type();
   });
 });
+
 </script>
+<p id="welcome-text"></p>
+<br>
+<br>
+<br>
+<br>
+<br>
+<p> 
 
 </body>
 </html>
