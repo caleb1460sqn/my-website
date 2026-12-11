@@ -1,234 +1,242 @@
+
+<!DOCTYPE html>
 <html>
 <head>
-  
-  <style>
-    /* text in center */
-    #welcome-text {
-    text-align: center;
-}
-  </style>
+<title>My Website</title>
 
-  <style>
-body{
-background-color:#C9A58D;
-}
-</style>
 <style>
-/* Container */
+body {
+    background-color: #C9A58D;
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Welcome text */
+#welcome-text {
+    text-align: center;
+    max-width: 800px;
+    margin: 30px auto;
+    line-height: 1.6;
+    padding: 0 20px;
+}
+
+/* Navigation bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #222;
+    padding: 10px 20px;
+}
+
+.navbar ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar li {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Form container */
 .form-container {
-  width: 320px;
-  margin: 40px auto;
-  padding: 20px;
-  background: #222;
-  border-radius: 8px;
-  color: white;
-  font-family: Arial;
+    width: 320px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #222;
+    border-radius: 8px;
+    color: white;
+    box-sizing: border-box;
 }
 
 /* Forms */
 .form {
-  display: none;
+    display: none;
 }
 
 .form.active {
-  display: block;
+    display: block;
 }
 
 .form h2 {
-  margin-bottom: 15px;
+    margin-bottom: 15px;
 }
 
 .form label {
-  display: block;
-  margin-top: 10px;
+    display: block;
+    margin-top: 10px;
 }
 
 .form input {
-  width: 100%;
-  padding: 8px;
-  margin-top: 5px;
-  border-radius: 4px;
-  border: none;
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: none;
+    box-sizing: border-box;
 }
-</style>
 
-<style>
+/* Buttons */
 .btn {
-  width: 100%;
-  padding: 10px;
-  margin-top: 15px;
-  border: none;
-  border-radius: 4px;
-  color: white;
-  cursor: pointer;
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
 }
 
 .btn-green {
-  background: #28a745;
+    background: #28a745;
 }
 
 .btn-red {
-  background: #dc3545;
+    background: #dc3545;
 }
 
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* Form switching */
 .switch {
-  margin-top: 10px;
-  text-align: center;
+    margin-top: 10px;
+    text-align: center;
 }
 
 .switch a {
-  color: #4da3ff;
-  text-decoration: none;
+    color: #4da3ff;
+    text-decoration: none;
 }
 </style>
 </head>
 
 <body>
-<style> 
-  .navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #222;
-  padding: 10px 20px;
-}
 
-.navbar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.navbar li {
-  display: inline-block;
-  margin-right: 15px;
-}
-
-.navbar a {
-  color: white;
-  text-decoration: none;
-  font-size: 16px;
-}
-
-.btn {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 4px;
-  color: white;
-  cursor: pointer;
-}
-
-.btn-green {
-  background-color: #28a745;
-}
-
-.btn-red {
-  background-color: #dc3545;
-}
-
-.btn:hover {
-  opacity: 0.85;
-}
-</style>
-
-
-<body>
+<!-- Navigation bar -->
 <nav class="navbar">
-  <ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="minigames.html">websites we are partnered with</a></li>
-    <li><a href="#contacts">Contact</a></li>
-  </ul>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="minigames.html">Websites we are partnered with</a></li>
+        <li><a href="#contacts">Contact</a></li>
+    </ul>
 </nav>
 
-
-<div class="container">
+<!-- Login and signup forms -->
 <div class="form-container">
 
-  <!-- LOGIN FORM -->
-  <form id="loginForm" class="form active">
-    <h2>Login</h2>
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="form active">
 
-    <label>Email</label>
-    <input type="email" placeholder="Enter your email" required>
+        <h2>Login</h2>
 
-    <label>Password</label>
-    <input type="password" placeholder="Enter your password" required>
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
 
-    <button type="submit" class="btn btn-green">Submit</button>
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" required>
 
-    <p class="switch">Don't have an account?
-      <a href="#" onclick="showSignup()">Sign Up</a>
-    </p>
-  </form>
+        <button type="submit" class="btn btn-green">Submit</button>
 
-  <!-- SIGNUP FORM -->
-  <form id="signupForm" class="form">
-    <h2>Sign Up</h2>
+        <p class="switch">
+            Don't have an account?
+            <a href="#" onclick="showSignup(); return false;">Sign Up</a>
+        </p>
 
-    <label>Username</label>
-    <input type="text" placeholder="Choose a username" required>
+    </form>
 
-    <label>Email</label>
-    <input type="email" placeholder="Enter your email" required>
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="form">
 
-    <label>Password</label>
-    <input type="password" placeholder="Create a password" required>
+        <h2>Sign Up</h2>
 
-    <button type="submit" class="btn btn-red">Submit</button>
+        <label>Username</label>
+        <input type="text" placeholder="Choose a username" required>
 
-    <p class="switch">Already have an account?
-      <a href="#" onclick="showLogin()">Log In</a>
-    </p>
-  </form>
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Create a password" required>
+
+        <button type="submit" class="btn btn-red">Submit</button>
+
+        <p class="switch">
+            Already have an account?
+            <a href="#" onclick="showLogin(); return false;">Log In</a>
+        </p>
+
+    </form>
 
 </div>
 
+<!-- Typewriter welcome message -->
+<p id="welcome-text"></p>
 
 <script>
+
 /* Toggle Forms */
+
 function showSignup() {
-  document.getElementById("loginForm").classList.remove("active");
-  document.getElementById("signupForm").classList.add("active");
+    document.getElementById("loginForm").classList.remove("active");
+    document.getElementById("signupForm").classList.add("active");
 }
 
 function showLogin() {
-  document.getElementById("signupForm").classList.remove("active");
-  document.getElementById("loginForm").classList.add("active");
+    document.getElementById("signupForm").classList.remove("active");
+    document.getElementById("loginForm").classList.add("active");
 }
 
-/* Typewriter effect */
+
+/* Typewriter Effect */
+
 const message = "Welcome to our website! This is a place to explore, discover and enjoy a collection of games, projects and websites created by different people. We will also be soon adding some more features. So whether you're here to try something new, explore our latest additions or simply have a look around, there's plenty to discover. We're always looking to expand and improve the site, so keep checking back for new content and updates. Thanks for visiting!";
 
+let typingTimer;
+
 document.querySelectorAll("form").forEach(form => {
-  form.addEventListener("submit", function(e) {
-    e.preventDefault();
 
-    const textElement = document.getElementById("welcome-text");
-    textElement.textContent = "";
+    form.addEventListener("submit", function(e) {
 
-    let i = 0;
+        e.preventDefault();
 
-    function type() {
-      if (i < message.length) {
-        textElement.textContent += message.charAt(i);
-        i++;
-        setTimeout(type, 35);
-      }
-    }
+        const textElement = document.getElementById("welcome-text");
 
-    type();
-  });
+        clearTimeout(typingTimer);
+        textElement.textContent = "";
+
+        let i = 0;
+
+        function type() {
+
+            if (i < message.length) {
+
+                textElement.textContent += message.charAt(i);
+
+                i++;
+
+                typingTimer = setTimeout(type, 35);
+
+            }
+
+        }
+
+        type();
+
+    });
+
 });
 
 </script>
-<p id="welcome-text"></p>
-<br>
-<br>
-<br>
-<br>
-<br>
-<p> 
 
 </body>
 </html>
